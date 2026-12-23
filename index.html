@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AITrade 模拟交易云｜A 股模拟交易 API、AI 策略验证与私有化部署</title>
+<meta name="description" content="AITrade 模拟交易云为 AI 智能体、量化团队、财经应用和高校提供沪深 A 股模拟交易 API，支持虚拟账户、行情撮合、持仓查询与收益复盘。免费版可用 3 个活跃账户，开发者版每月 199 元，专业版每月 1,999 元，企业版及私有化部署可咨询报价。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AITrade">
+<meta property="og:title" content="AITrade 模拟交易云｜A 股模拟交易 API、AI 策略验证与私有化部署">
+<meta property="og:description" content="AITrade 模拟交易云为 AI 智能体、量化团队、财经应用和高校提供沪深 A 股模拟交易 API，支持虚拟账户、行情撮合、持仓查询与收益复盘。免费版可用 3 个活跃账户，开发者版每月 199 元，专业版每月 1,999 元，企业版及私有化部署可咨询报价。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}body{margin:0;color:#15161a;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft Yahei",sans-serif;--blue:#066cdb}a,button{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;border:0;background:none;padding:0}header{position:sticky;top:0;z-index:5;background:#ffffffdf;backdrop-filter:blur(24px);border-bottom:1px solid #1111}.wrap{width:min(1100px,90%);margin:auto}nav,.row,.brand,.actions,footer{display:flex;align-items:center;justify-content:space-between}nav{height:66px;font-size:14px}.brand{font-size:21px;letter-spacing:-.8px;font-weight:650;gap:9px}.brand svg{width:32px}nav .row{gap:38px}nav a:hover,.link:hover{color:var(--blue)}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:white;border-radius:50px;padding:13px 26px;font-size:17px;font-weight:500;transition:.2s}.btn:hover{background:#0879f1;transform:translateY(-1px)}nav .btn{font-size:14px;padding:7px 18px}.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(58px,6vw,100px) 0 80px;background:linear-gradient(white 24%,#f3f8ff 63%,#e4eeff 84%,#f5f5f7)}h1,h2,h3,p{margin:0}h1{font-size:clamp(50px,5.7vw,92px);letter-spacing:-.056em;line-height:1.2;font-weight:700}h1 span{background:linear-gradient(118deg,#0053d5,#028bff 50%,#5852ec);background-clip:text;color:transparent}.lead{color:#606571;font-size:clamp(17px,1.6vw,24px);margin:20px auto 29px;letter-spacing:.01em}.actions{justify-content:center;gap:30px}.link{color:#0066c8;font-size:17px}.link:after{content:"";display:inline-block;border:solid currentColor;border-width:1.6px 1.6px 0 0;width:7px;height:7px;transform:rotate(45deg);margin:0 0 2px 6px}#wave{position:absolute;bottom:0;left:0;z-index:-1;width:100%;height:610px;pointer-events:none}.panel{width:min(790px,87%);margin:66px auto 0;background:linear-gradient(120deg,#fffffffb,#ffffffd9);border:1px solid white;border-radius:30px;box-shadow:0 29px 66px -16px #194daf38,0 3px 16px #2853a009,inset 0 0 0 1px #326ab00c;backdrop-filter:blur(22px);text-align:left;padding:27px 36px 24px;font-size:14px;color:#636d80}.panel b,.panel strong{color:#151a24}.panel b{font-size:16px}.account{display:flex;gap:10px;align-items:center}.account svg{width:32px}.tag{font-size:12px;padding:4px 10px;border-radius:9px;background:#edf3fc;color:#586c87}.stats{margin:24px 0 0;align-items:flex-end}.money{display:block;font-size:38px;letter-spacing:-1.3px;line-height:1.3;font-weight:600}.money em{font-size:16px;letter-spacing:0;color:#087050;font-style:normal;margin-left:14px}.switch{display:flex;gap:3px;padding:3px;border-radius:12px;background:#eef1f7}.switch button{font-size:13px;padding:5px 13px;border-radius:9px}.switch [aria-pressed=true]{color:#075ed6;background:white;box-shadow:0 2px 5px #22335517}#chart{width:100%;height:181px;display:block;overflow:visible;margin:14px 0 5px}.dates{font-size:12px;color:#717e93;font-variant-numeric:tabular-nums}.gray{background:#f5f5f7}.block{padding:100px 0}.eyebrow{font-size:17px;color:var(--blue);font-weight:600;margin-bottom:12px}h2{font-size:clamp(32px,4vw,54px);line-height:1.2;letter-spacing:-.045em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}article{padding:34px;background:white;border-radius:26px}article svg{width:39px;color:var(--blue);margin-bottom:28px}h3{font-size:24px;letter-spacing:-.03em;margin-bottom:12px}article p,details p,.desc{color:#646770;line-height:1.8}.split{display:grid;grid-template-columns:1fr 1.1fr;gap:8%;align-items:center}.cases{margin-top:30px}details{border-bottom:1px solid #dadce2;padding:20px 0}summary{list-style:none;cursor:pointer;font-size:20px;font-weight:600}summary::-webkit-details-marker{display:none}summary:after{content:"+";float:right;color:#76777e}details[open] summary:after{content:"−"}details p{margin-top:12px}.demo{background:radial-gradient(ellipse at 100% 0%,#233968,transparent 70%),#101624;color:white;border-radius:26px;padding:36px}.demo small{color:#a0c5ff}.demo h3{margin:12px 0 28px}.demo .row{padding:16px 0;border-top:1px solid #ffffff24;font-size:15px}.demo span{color:#bdc9de}.contact{text-align:center}.desc{margin:18px 0 26px}.number{font-size:32px;letter-spacing:.025em;font-weight:600;display:block;margin-bottom:20px}footer{border-top:1px solid #ddd;padding:26px 0;color:#6e7078;font-size:13px;gap:10px}dialog{border:0;border-radius:25px;padding:42px 22px;text-align:center;width:min(410px,90%);color:inherit}dialog::backdrop{background:#0c173766;backdrop-filter:blur(7px)}.close{position:absolute;right:15px;top:14px;border-radius:50%;background:#eee;width:32px;line-height:32px;font-size:22px}.menu{display:none}
+@media(max-width:800px){.grid,.split{grid-template-columns:1fr;gap:16px}.demo{margin-top:18px}.block{padding:66px 0}nav .row{display:none}nav.open .row{display:grid;background:white;position:absolute;top:100%;left:0;width:100%;padding:26px 7%;gap:22px;box-shadow:0 16px 20px #1231}.menu{display:block;margin-left:16px;width:24px}.brand{margin-right:auto;font-size:18px}.brand svg{width:27px}nav{height:56px}.panel{padding:22px}#wave{height:510px}footer{flex-direction:column;text-align:center}}
+@media(max-width:620px){h1{font-size:clamp(42px,11vw,60px)}h1 span{display:block}.lead{max-width:85%;font-size:16px;text-wrap:balance}.actions{gap:21px}.btn,.link{font-size:15px}.hero{padding:52px 0}.panel{width:92%;padding:19px;margin-top:48px;border-radius:22px}.stats{display:block;margin-top:18px}.switch{width:fit-content;margin-top:12px}.money{font-size:29px}.money em{font-size:14px;margin-left:8px}#chart{height:123px}.panel b{font-size:14px}.dates{font-size:11px}.demo{padding:24px}.demo .row{font-size:13px}nav .btn{padding:6px 12px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tiers article{padding:30px 22px;display:flex;flex-direction:column}.tiers h3{margin:0 0 4px}.tiers article p,.quota,.tiers ul,.note{font-size:14px;color:#555d6b}.amount{font-weight:650;font-size:34px;letter-spacing:-1px;margin:22px 0}.amount small{font-size:15px;letter-spacing:0;color:#5e6674;font-weight:400}.quota{line-height:2.15;border-block:1px solid #e6e8ee;padding:12px 0}.quota b{float:right;color:#171a24}.tiers ul{padding:0;list-style:none;line-height:2.1;margin:20px 0 30px;flex:1}.tiers li:before{content:"✓";color:var(--blue);margin-right:8px}.tiers .btn,.private .btn{font-size:15px;padding:11px 19px;white-space:nowrap}.tiers article:nth-child(3){box-shadow:inset 0 0 0 2px #0876ec}.note{margin:20px 0 32px;line-height:1.8}.private{display:flex;align-items:center;justify-content:space-between;gap:24px}.private h3{margin-bottom:6px}.icp{display:inline-block;margin-left:8px}.icp:hover{text-decoration:underline;color:var(--blue)}.number{width:fit-content;margin-inline:auto}
+@media(max-width:1090px){.tiers{grid-template-columns:repeat(2,1fr)}.tiers article{padding:30px}}
+@media(max-width:680px){.tiers{grid-template-columns:1fr}.private{display:block;padding:30px}.private .btn{width:100%;margin-top:20px}.icp{display:block;margin:6px auto}.amount{margin:14px 0}.tiers ul{margin:14px 0 20px}}
+nav .row{gap:clamp(15px,2vw,32px)}.brand small{font-size:13px;letter-spacing:0;color:#586174;font-weight:500}.lead{max-width:88%;text-wrap:balance}
+#match{padding-bottom:75px;border-bottom:1px solid #e6e8ef}#match h2,#api h2{font-size:clamp(30px,3.3vw,48px)}#match label{display:block;font-weight:600}#price{float:right;color:var(--blue)}#limit{display:block;width:100%;accent-color:var(--blue);margin:14px 0 6px;cursor:pointer}.scale{color:#586174;font-size:14px}#atask{color:var(--blue);padding:6px}.book .row:first-child{border:0;padding:0}.book h3{font-size:44px;letter-spacing:-1px;margin:15px 0 10px}.meter{height:9px;background:#ffffff25;border-radius:6px;margin-bottom:25px}.meter div{width:60%;height:100%;border-radius:6px;background:linear-gradient(90deg,#148aff,#64e2ff);transition:width .3s}.book p,.code p{font-size:14px;color:#c8d8f5;margin-top:18px;line-height:1.75}.book p{min-height:3.5em}#api{background:#f5f5f7;padding-bottom:30px}#steps,.code,.split>*{min-width:0}.code pre{font:15px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:215px;color:#f5faff}.choose{margin-bottom:32px;border-top:1px solid #dadce2}.choose summary{font-size:18px}summary{position:relative;padding-right:26px}summary:after{position:absolute;right:0;top:0}
+@media(max-width:980px){.brand small{display:none}nav .row{gap:13px}}@media(max-width:800px){.brand small{display:block}nav .row{gap:22px}.code pre{font-size:13px;min-height:185px}.code,.book{padding:24px}#match{padding-bottom:50px}}@media(max-width:380px){.brand small{display:none}}
+</style></head>
+<body id="top"><header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="logo" x2=".7" y2="1"><stop stop-color="#16b9ff"/><stop offset="1" stop-color="#0748ec"/></linearGradient></defs><g fill="url(#logo)" transform="skewX(-15)"><rect x="6" y="18" width="7" height="15" rx="3.5"/><rect x="16" y="10" width="7" height="23" rx="3.5"/><rect x="26" y="2" width="7" height="31" rx="3.5"/></g></svg>AITrade <small>模拟交易云</small></a>
+<div class="row"><a href="#features">产品能力</a><a href="#match">撮合演示</a><a href="#scenes">应用场景</a><a href="#api">开发接入</a><a href="#plans">套餐与价格</a><a href="#faq">常见问题</a></div><button class="btn ask">接入说明</button><button class="menu" aria-label="导航菜单" aria-expanded="false">☰</button></nav></header>
+<main><section class="hero"><h1>让 AI 策略<span>先跑模拟盘</span></h1>
+<p class="lead">接入 A 股模拟交易 API，用虚拟资金验证 AI 策略，逐笔复盘成交结果。</p>
+<div class="actions"><button class="btn ask">咨询接入</button><a class="link" href="#features">了解产品</a></div>
+<canvas id="wave" aria-hidden="true"></canvas>
+<div class="panel"><div class="row"><div class="account"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="url(#logo)"/><path d="M6 21l6-7 5 4 9-10M20 8h6v6" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" stroke-linejoin="round"/></svg><b>AI 策略账户</b></div><span class="tag">模拟数据</span></div>
+<div class="row stats"><div>总资产（元）<strong class="money">1,086,420.00<em id="gain"></em></strong></div><div class="switch" aria-label="收益周期"><button>近 7 天</button><button>近 30 天</button><button>近 90 天</button></div></div>
+<svg id="chart" aria-label="模拟资产变化曲线" role="img"></svg><div class="row dates"></div></div></section>
+<section class="gray block" id="features"><div class="wrap"><p class="eyebrow">产品能力</p><h2>从第一笔委托，到每日结算。</h2><div class="grid">
+<article><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="6" width="26" height="21" rx="5"/><path d="M3 13h26M8 21h6"/></svg><h3>独立模拟账户</h3><p>为每个策略设置初始资金，分别查看可用余额、冻结资金和持仓，方便在相同起点比较表现。</p></article>
+<article><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><path d="M7 4v5m0 11v8M16 2v11m0 10v6M25 3v4m0 10v9"/><rect x="4" y="9" width="6" height="11" rx="2"/><rect x="13" y="13" width="6" height="10" rx="2"/><rect x="22" y="7" width="6" height="10" rx="2"/></svg><h3>按行情模拟撮合</h3><p>根据沪深市场买一、卖一价格和盘口数量处理限价委托。支持撤单、部分成交和 T+1 卖出限制。</p></article>
+<article><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4v23h25M8 20l7-8 5 4 8-10M21 6h7v7"/></svg><h3>自动结算与复盘</h3><p>日终结算后，沿收益曲线回看账户表现。结合历史委托、成交和手续费，逐笔核对策略执行结果。</p></article>
+</div></div></section>
+<section id="match" class="wrap block split">
+<div><p class="eyebrow">交互演示 · 限价买入</p><h2>买 1,000 股，<br>为什么只成交 600 股？</h2>
+<p class="desc">假设当前卖一价为 10.00 元，卖一只有 600 股。调整买入限价，看看同一笔委托在这一轮能成交多少。</p>
+<label for="limit">买入限价 <output id="price" for="limit">10.05 元</output></label>
+<input id="limit" type="range" min="990" max="1010" value="1005" step="1">
+<div class="row scale"><span>9.90 元</span><button id="atask">设为卖一价</button><span>10.10 元</span></div></div>
+<div class="demo book"><div class="row"><small>单轮撮合 · 示例行情</small><b id="state">部分成交</b></div>
+<h3 id="volume">600 股</h3><div class="meter"><div></div></div>
+<div class="row"><span>委托数量</span>1,000 股</div>
+<div class="row"><span>模拟成交价</span><b id="fillprice">10.00 元</b></div>
+<div class="row"><span>未成交数量</span><b id="left">400 股</b></div>
+<p id="reason" aria-live="polite">限价高于卖一价，按卖一价成交 600 股。余下 400 股可等待后续撮合或撤单。</p></div>
+</section>
+<section class="wrap block split" id="scenes"><div><p class="eyebrow">应用场景</p><h2>模拟盘怎么用？</h2><div class="cases">
+<details open><summary>AI 智能体与量化团队</summary><p>给两个模型各分配 100 万元模拟资金，统一费率和运行周期。先比较收益曲线，再查同一天的委托与成交，找出收益差距来自选股、下单时机，还是未成交的订单。</p></details>
+<details><summary>财经应用与社区</summary><p>用户在你的应用内提交委托，后端查询成交和最新持仓。收盘结算后，用组织榜展示组内名次，点开个人收益曲线回顾表现。</p></details>
+<details><summary>高校与金融教学</summary><p>给全班布置同一笔限价买入练习。让学员解释为什么只成交了 600 股、剩余 400 股能否撤单，再对照次日的可卖数量理解 T+1。</p></details>
+</div></div><div class="demo" aria-live="polite"></div></section>
+<section id="api" class="block"><div class="wrap"><p class="eyebrow">开发接入</p><h2>从策略信号到成交记录。</h2>
+<p class="desc">以沪市一笔限价买单为例，查看后端每一步要发送什么，以及何时查询结果。</p>
+<div class="split"><div id="steps">
+<details open><summary>01　创建模拟账户</summary><p>为策略分配独立账户编号，设定初始资金。示例创建一个 100 万元的模拟账户，后续通过账户编号查询资金和持仓。</p></details>
+<details><summary>02　提交限价委托</summary><p>传入市场、代码、方向、价格和股数。受理成功后保存返回的委托编号（entrust_no），用它关联后续成交。受理时还不能记为已买入。</p></details>
+<details><summary>03　核对成交与持仓</summary><p>用 11104 查询当日委托状态，11105 获取实际成交明细，11106 查看持仓。部分成交时，只将已成交的数量计入持仓。</p></details>
+<details><summary>04　结算后复盘</summary><p>收盘结算后，用 11110 查询历史成交，对照 32003 返回的收益曲线，核对交易成本和账户变化。榜单与曲线会在数据刷新后更新。</p></details>
+</div><div class="demo code"><small id="fn"></small><pre id="example" aria-live="polite"></pre><p>网关 JSON 请求体示例，省略 TCP 报文头。仅作接入说明，不会发送交易请求。</p></div></div></div></section>
+<section id="plans" class="block gray"><div class="wrap"><p class="eyebrow">套餐与价格</p><h2>从一个模拟账户开始。</h2><p class="desc">所有云服务套餐均含模拟买卖、资金与持仓查询。按月计费，按账户规模和 API 调用量选购。</p><div class="tiers"><article><h3>免费版</h3><p>验证基础交易流程</p><div class="amount">¥0<small> / 月</small></div>
+<div class="quota">月活跃账户 <b>3 个</b><br>每月 API 调用 <b>1 万次</b></div>
+<ul><li>基础收益曲线</li><li>自助文档支持</li></ul><button class="ask btn">咨询免费试用</button></article>
+<article><h3>开发者版</h3><p>运行个人策略或原型</p><div class="amount">¥199<small> / 月</small></div>
+<div class="quota">月活跃账户 <b>100 个</b><br>每月 API 调用 <b>50 万次</b></div>
+<ul><li>完整收益曲线</li><li>WebSocket 推送</li><li>常规技术支持</li></ul><button class="ask btn">咨询开发者版</button></article>
+<article><h3>专业版</h3><p>面向团队和财经应用</p><div class="amount">¥1,999<small> / 月</small></div>
+<div class="quota">月活跃账户 <b>2,000 个</b><br>每月 API 调用 <b>500 万次</b></div>
+<ul><li>完整收益曲线</li><li>WebSocket 推送</li><li>组织排行榜</li><li>部分交易规则可配置</li><li>优先技术支持，可选 SLA</li></ul><button class="ask btn">咨询专业版</button></article>
+<article><h3>企业版</h3><p>面向大规模账户接入</p><div class="amount">咨询报价</div>
+<div class="quota">月活跃账户 <b>20,000 个</b><br>每月 API 调用 <b>5,000 万次</b></div>
+<ul><li>完整收益曲线</li><li>WebSocket 推送</li><li>组织排行榜</li><li>自定义交易规则</li><li>专属支持，按合同约定 SLA</li></ul><button class="ask btn">咨询企业报价</button></article>
+</div><p class="note">月活跃账户按当月提交过有效委托的独立模拟账户计数。以上月费不含额外行情授权费用，具体功能、开通时间及超额用量费用请在接入前确认。</p>
+<details class="choose"><summary>怎样估算每月调用量，选择套餐？</summary><p>按每个活跃账户每天的请求数 × 活跃账户数 × 运行天数估算。例如 80 个账户每天各调用 200 次，每月运行 20 天，预计共 32 万次，符合开发者版的两个额度。若每个账户每天调用 400 次，总量将达到 64 万次，可考虑专业版。查询委托、成交、持仓时的轮询也要计入预算。</p></details>
+<article class="private"><div><h3>私有化部署</h3><p>在企业或院校自有环境中运行。根据授权行情源、系统对接范围和运维需求单独报价。</p></div><button class="ask btn">咨询部署报价</button></article></div></section>
+<section class="wrap block" id="faq"><h2>常见问题</h2><div class="cases">
+<details><summary>模拟委托会进入实盘吗？</summary><p>不会。所有买卖都使用虚拟资金，不向交易所报单，也不涉及真实资金出入。</p></details>
+<details><summary>模拟成交与实盘有哪些差异？</summary><p>每个账户独立按行情撮合，多个账户可能使用同一笔盘口量。模型不模拟真实排队顺序和市场冲击，模拟表现不能预测实盘收益。</p></details>
+<details><summary>提交委托后，为什么没有立即成交？</summary><p>受理成功仅表示系统已收到委托。成交还取决于交易时段、委托价格、盘口数量和行情时效。可通过当日委托和成交记录查看进度。</p></details>
+<details><summary>什么时候撮合？行情中断会怎样？</summary><p>默认连续撮合时段为交易日 09:30–11:30 和 13:00–15:00。开盘集合竞价可在 09:25–09:30 之间按开盘价撮合一次。行情超过设定时限或不属于当日时，该标的暂停撮合。</p></details>
+<details><summary>模拟卖出时，成交价和可卖数量怎么算？</summary><p>卖出限价不高于买一价时，按买一价模拟成交，成交量受盘口数量限制，按 100 股整手向下取整。当日新买入的股份在日终结算后结转，下一个交易日才可卖出。</p></details>
+<details><summary>如何核对费用和收益？</summary><p>查看每笔成交记录中的佣金、过户费和印花税。当前模拟模型在买卖两侧计算佣金，仅对沪市交易计算过户费，卖出时计算印花税。费率以所接入环境的配置为准。</p></details>
+<details><summary>模拟盘适合做历史回测吗？</summary><p>这里展示的是随当日行情运行的模拟盘，适合连续观察策略下单和成交。历史成交查询用于回顾已经发生的模拟交易，不提供指定过去日期重跑策略的功能。</p></details>
+<details><summary>接入前需要准备什么？</summary><p>请说明应用场景、预计活跃账户数、峰值请求量和部署环境。若已有行情源，也请说明接口形式及授权范围，便于评估撮合方案。</p></details></div></section>
+<section class="contact block gray"><div class="wrap"><h2>准备接入模拟交易？</h2><p class="desc">先了解账户、交易和结算流程，再按用量选择套餐。</p><a href="#api" class="btn">查看接入示例</a></div></section></main>
+<footer class="wrap"><div>© 2026 AITrade</div><span>仅供模拟交易与教学研究使用，不提供投资建议。</span><a href="#top">回到顶部 ↑</a></footer>
+<dialog aria-labelledby="title"><button class="close" aria-label="关闭">×</button><h3 id="title">接入说明</h3><p class="desc">请准备预计活跃账户数、每月请求量和行情授权范围。此演示版未配置商务联系方式。</p><button class="btn" id="guide">查看常见问题</button></dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+function menu(open){$('nav').classList.toggle('open',open);$('.menu').setAttribute('aria-expanded',open);$('.menu').textContent=open?'×':'☰'}
+$('nav').onclick=e=>menu(e.target.matches('.menu')&&!$('nav').classList.contains('open'));
+all('.ask').forEach(b=>b.onclick=()=>{$('#title').textContent=b.textContent;$('dialog').showModal()});
+$('#guide').onclick=()=>{$('dialog').close();location.hash='faq'};
+$('.close').onclick=()=>$('dialog').close();
+const cases=[['策略对比','初始资金','每组 1,000,000 元','策略 A · 收盘资产','1,086,420 元','策略 B · 收盘资产','988,300 元','结算周期','90 天'],['社区模拟组合','组合名称','沪深观察组','持仓市值','72,800 元','可用资金','29,000 元','组织排名','12 / 86'],['课堂委托记录','委托方式','限价买入','委托数量','1,000 股','已成交','600 股','剩余可撤','400 股']];
+let panels=all('#scenes details');function show(i){let [title,...data]=cases[i];$('#scenes .demo').innerHTML='<small>场景示例　/　模拟数据</small><h3>'+title+'</h3>'+data.map((v,j)=>j%2?'':'<div class="row"><span>'+v+'</span>'+data[j+1]+'</div>').join('')}
+panels.forEach((d,i)=>d.ontoggle=()=>{if(d.open){panels.forEach(x=>{if(x!==d)x.open=false});show(i)}});show(0)
+</script>
+<script>
+function simulate(){
+ const price=Number($('#limit').value),ok=price>=1000;
+ $('#price').textContent=(price/100).toFixed(2)+' 元';
+ $('#limit').setAttribute('aria-valuetext',$('#price').textContent);
+ $('#state').textContent=ok?'部分成交':'等待成交';
+ $('#volume').textContent=ok?'600 股':'0 股';
+ $('.meter div').style.width=ok?'60%':'0%';
+ $('#fillprice').textContent=ok?'10.00 元':'—';
+ $('#left').textContent=ok?'400 股':'1,000 股';
+ $('#reason').textContent=ok?'限价'+(price===1000?'等于':'高于')+'卖一价，按卖一价成交 600 股。余下 400 股可等待后续撮合或撤单。':'限价低于卖一价，本轮没有成交。若后续卖一价降至限价或以下，才有机会成交。';
+}
+$('#limit').oninput=simulate;$('#atask').onclick=()=>{$('#limit').value=1000;simulate()};simulate();
+const base={client_id:'demo_01',client_type:1};
+const examples=[['11100 · 注册模拟账户',{...base,client_name:'策略 A',init_money:1000000}],['11111 · 限价买入',{...base,stock_market:1,stock_code:'600000',order_type:0,entrust_price:10.05,entrust_vol:1000}],['11105 · 查询当日成交',{...base,start:0,limit:50}],['11110 · 查询历史成交',{...base,start_date:20261201,end_date:20261231,start:0,limit:50}]];
+const steps=all('#steps details');
+function renderStep(i){$('#fn').textContent=examples[i][0];$('#example').textContent=JSON.stringify(examples[i][1],null,2)}
+steps.forEach((d,i)=>d.ontoggle=()=>{if(d.open){steps.forEach(x=>{if(x!==d)x.open=false});renderStep(i)}});renderStep(0);
+let period=1;
+function graph(i){
+ period=i;let n=[7,30,90][i],svg=$('#chart'),w=svg.clientWidth,h=svg.clientHeight;
+ all('.switch button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('#gain').textContent=['+1.52%','+4.26%','+8.64%'][i];
+ let profile=[[60,42,58,79,67,86,98],[12,19,15,23,22,34,40,27,31,30,46,43,56,54,60,44,49,43,51,67,74,72,87,77,80,70,84,88,85,96],[10,26,17,42,36,59,46,32,40,29,39,47,44,62,55,69,67,80,76,64,83,98]][i];
+ let pts=[],N=[36,142,206][i];
+ for(let k=0;k<=N;k++){let x=k/N,t=x*(profile.length-1),a=Math.floor(t),v=profile[a]+((profile[a+1]??profile[a])-profile[a])*(t-a)+Math.sin(k*1.75)*2.2+Math.sin(k*4.12)*2.2+Math.sin(k*.72)*2.3;pts.push([x*(w-6),h*.95-v/105*h*.92])}
+ let path='M'+pts.join(' L'),end=pts[N];
+ svg.innerHTML='<defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#187bff" stop-opacity=".27"/><stop offset="1" stop-color="#2787ff" stop-opacity="0"/></linearGradient></defs>'+[.1,.35,.6,.85].map(y=>'<path d="M0 '+y*h+' H'+w+'" stroke="#dbe5f4" stroke-dasharray="4 5"/>').join('')+'<path fill="url(#fill)" d="'+path+' V'+h+' H0Z"/><path d="'+path+'" fill="none" stroke="#0874ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate('+end+')"><circle r="11" fill="#187bff22"/><circle r="6" fill="#0775ff" stroke="white" stroke-width="2"/></g>';
+ $('.dates').innerHTML=Array.from({length:6},(_,j)=>'<span>'+new Date(Date.UTC(2026,10,30-Math.round((n-1)*(5-j)/5))).toISOString().slice(5,10).replace('-','/')+'</span>').join('')
+}
+all('.switch button').forEach((b,i)=>b.onclick=()=>graph(i));
+function draw(){
+ graph(period);let c=$('#wave'),w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio),ctx=c.getContext('2d');c.width=w*d;c.height=h*d;ctx.scale(d,d);
+ for(let j=0;j<3;j++){
+ let grad=ctx.createLinearGradient(0,0,w,0);[j===1?'#5853ff':'#168dff','#0055ff','#5af1ff','#2664ff',j===1?'#06caff':'#7544ff'].forEach((v,i)=>grad.addColorStop(i/4,v));
+ ctx.strokeStyle=grad;
+ for(let k=0;k<112;k++){
+ let t=k/111;ctx.lineWidth=k%5===0?1.25:.76;ctx.globalAlpha=(.12+.44*Math.pow(1-t,3))*(j===2?.52:1);ctx.beginPath();
+ for(let x=0;x<=w+4;x+=3){
+ let u=x/w,y=j===0?.39+.195*Math.sin(8*u-1.84+t*1.6)+.29*t:j===1?.49+.2*Math.sin(8.8*u-1.4-t*1.4)+.26*t:.535+.26*Math.sin(6.1*u+1.9+t*2)+.28*t;
+ ctx.lineTo(x,h*y)}
+ ctx.stroke()
+ }}
+}
+draw();window.addEventListener('resize',draw)
+</script></body></html>
