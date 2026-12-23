@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股模拟交易API 接入指南：下单、撤单与成交查询｜AITrade</title>
+<meta name="description" content="通过一笔 1,000 股限价买单，了解 AITrade 模拟炒股接口的请求字段、部分成交、撤单、T+1 持仓查询和历史成交核对。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AITrade">
+<meta property="og:title" content="A股模拟交易API 接入指南：下单、撤单与成交查询｜AITrade">
+<meta property="og:description" content="通过一笔 1,000 股限价买单，了解 AITrade 模拟炒股接口的请求字段、部分成交、撤单、T+1 持仓查询和历史成交核对。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17181c;background:#fff;font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}a{color:#0068cf;text-decoration:none}a:hover{text-decoration:underline}nav,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}nav,footer{max-width:1100px;width:90%;margin:auto;font-size:14px}nav{height:68px}.brand{font-size:21px;color:#111;font-weight:650;letter-spacing:-.6px}.brand svg{width:32px}.brand small,footer{font-size:13px;color:#676c75;font-weight:400}main{max-width:800px;width:89%;margin:60px auto 90px}h1,h2{letter-spacing:-.035em;line-height:1.28}h1{font-size:clamp(34px,5vw,54px);margin:16px 0 22px}h2{font-size:clamp(24px,3vw,32px);margin:52px 0 16px}p{color:#494f5a;margin:12px 0}.intro{font-size:20px}pre{background:#101828;color:#d6edff;border-radius:20px;padding:24px;font:15px/1.7 Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;text-align:left;font-size:16px}th,td{border-bottom:1px solid #dee3eb;padding:13px 8px}th{color:#075fbd}aside{background:#f2f7ff;border-radius:20px;padding:24px;margin:28px 0}aside strong{display:block;color:#0564ce}footer{border-top:1px solid #ddd;padding:24px 0;flex-wrap:wrap}nav>a:last-child{background:#066cdb;color:white;padding:6px 16px;border-radius:20px}@media(max-width:600px){main{margin-top:34px}.brand small{display:none}body,.intro{font-size:16px}table{font-size:14px}th,td{padding:12px 5px}pre{font-size:13px;padding:18px}footer{display:grid}}
+</style></head><body id="top"><header><nav><a class="brand" href="./index.html"><svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="logo" x2=".7" y2="1"><stop stop-color="#16b9ff"/><stop offset="1" stop-color="#0748ec"/></linearGradient></defs><g fill="url(#logo)" transform="skewX(-15)"><rect x="6" y="18" width="7" height="15" rx="3.5"/><rect x="16" y="10" width="7" height="23" rx="3.5"/><rect x="26" y="2" width="7" height="31" rx="3.5"/></g></svg>AITrade <small>模拟交易云</small></a><a href="./index.html#plans">套餐与价格</a></nav></header>
+<main><a href="./index.html#api">‹ 返回开发接入</a>
+<h1>A股模拟交易API 接入指南</h1>
+<p class="intro">一个策略发出买入 1,000 股的信号，账户里却只多了 600 股。怎样判断剩下的 400 股还在等待，还是已经撤销？下面用一笔沪市模拟委托，走完从下单到对账的过程。</p>
+<h2>1. 为策略创建独立模拟账户</h2>
+<p>用注册接口 <code>11100</code> 设置账户编号和初始资金。示例账户 <code>demo_01</code> 初始资金为 100 万元。调用 <code>11103</code> 查询可用资金，调用 <code>11108</code> 核对可买数量。两套策略同时运行时，分开记录各自的委托和持仓。</p>
+<h2>2. 提交限价买入委托</h2>
+<p>本例使用模拟炒股接口 <code>11111</code>。后端通过 TCP 网关发送请求，以下只展示 JSON 载荷，省略 47 字节协议头。示例证券代码仅用于说明字段。</p>
+<pre><code>{
+  "client_id": "demo_01",
+  "client_type": 1,
+  "stock_market": 1,
+  "stock_code": "600000",
+  "order_type": 0,
+  "entrust_price": 10.05,
+  "entrust_vol": 1000
+}</code></pre>
+<p><code>stock_market</code> 为 1 表示沪市，0 表示深市。<code>order_type</code> 为 0 表示限价买入，1 表示限价卖出。委托数量用股表示，1,000 股相当于 10 手。</p>
+<aside><strong>收到委托编号后，先查成交。</strong>受理成功时保存 <code>entrust_no</code>。如果请求超时，先查当日委托，核对股票、方向、时间和数量，避免重复下单。</aside>
+<h2>3. 查询成交，决定是否撤单</h2>
+<p>假设在连续撮合时段，卖一价为 10.00 元，卖一数量为 600 股。账户资金充足，行情有效。买入限价 10.05 元高于卖一价，本轮按 10.00 元成交 600 股，成交金额为 6,000 元，未计费用。</p>
+<table><thead><tr><th>功能号</th><th>接口</th><th>本例要核对的内容</th></tr></thead><tbody>
+<tr><td>11104</td><td>当日委托</td><td>查看委托状态和累计成交数量。</td></tr>
+<tr><td>11105</td><td>当日成交</td><td>核对成交价、数量和费用。</td></tr>
+<tr><td>11107</td><td>可撤委托</td><td>检查剩余 400 股是否仍可撤销。</td></tr>
+<tr><td>11112</td><td>撤单</td><td>提交撤单后，重新查询最终状态。</td></tr>
+</tbody></table>
+<p>等待撤单期间可能继续成交。若最终只成交 600 股，且剩余 400 股已撤销，新增持仓就是 600 股。<a href="./index.html#match">调整限价，试试不同的成交结果 ›</a></p>
+<h2>4. 核对 T+1 持仓和日终收益</h2>
+<p>用 <code>11106</code> 区分持仓数量与可卖数量。假设此前没有持仓，今天买入的 600 股当天可卖数量为 0。日终结转后，下一交易日再检查可卖数量。</p>
+<p>结算后通过 <code>11109</code> 和 <code>11110</code> 查询历史委托与成交。量化模拟盘出现收益差异时，可对照 <code>32003</code> 的收益曲线，逐日核对成交金额、手续费和未成交委托。</p>
+<aside><strong>模拟盘的适用范围</strong>不同账户独立按行情撮合，不模拟真实队列和市场冲击。示例使用虚拟资金，不能据此推断实盘成交或收益。</aside>
+<a href="./index.html#plans">比较免费版、开发者版与企业接入方案 ›</a></main><footer class="wrap"><div>© 2026 AITrade</div><span>仅供模拟交易与教学研究使用，不提供投资建议。</span><a href="#top">回到顶部 ↑</a></footer></body></html>
