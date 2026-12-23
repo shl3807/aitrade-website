@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="306" viewBox="0 0 1040 306" role="img" aria-labelledby="title desc">
+<title id="title">AITrade 单轮限价撮合示例</title>
+<desc id="desc">限价 10.05 元买入 1000 股，卖一 10 元可成交 600 股，剩余 400 股等待成交。</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#09142a"/><stop offset="1" stop-color="#123568"/></linearGradient>
+<linearGradient id="fill"><stop stop-color="#258aff"/><stop offset="1" stop-color="#57deff"/></linearGradient>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".09"/></pattern>
+</defs>
+<rect width="1040" height="306" rx="26" fill="url(#bg)"/><rect width="1040" height="306" rx="26" fill="url(#dots)"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#fff">
+<g transform="translate(40 30) skewX(-15)" fill="url(#fill)"><rect x="6" y="18" width="7" height="15" rx="3.5"/><rect x="16" y="10" width="7" height="23" rx="3.5"/><rect x="26" y="2" width="7" height="31" rx="3.5"/></g>
+<text x="84" y="57" font-size="27" font-weight="700">AITrade</text>
+<text x="1000" y="56" text-anchor="end" font-size="19" fill="#bedbff">限价买入  /  单轮模拟撮合</text>
+<path d="M40 84H1000" stroke="#99bcff" opacity=".25"/>
+<g font-size="21" fill="#c7dcff"><text x="40" y="132">买入委托</text><text x="395" y="132">卖一报价</text><text x="742" y="132" fill="#65e5ff">部分成交</text></g>
+<g font-size="39" font-weight="bold"><text x="40" y="187">1,000 股</text><text x="395" y="187">600 股</text><text x="742" y="187">6,000 元</text></g>
+<g fill="none" stroke="#72abff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M278 165h51l-11-11m11 11-11 11M625 165h51l-11-11m11 11-11 11"/></g>
+<g font-size="20" fill="#c7dcff"><text x="40" y="226">限价 10.05 元</text><text x="395" y="226">卖一价 10.00 元</text><text x="742" y="226">剩余 400 股 · 未计费用</text></g>
+<rect x="40" y="261" width="960" height="9" rx="4.5" fill="#45658e"/><rect x="40" y="261" width="576" height="9" rx="4.5" fill="url(#fill)"/>
+</g></svg>
