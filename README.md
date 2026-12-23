@@ -1,6 +1,6 @@
 # AITrade 模拟交易云
 
-**官网 [https://aitrade.okai888.com/](https://aitrade.okai888.com/)**　·　[在线撮合演示](https://aitrade.okai888.com/#match)　·　[API 接入指南](https://aitrade.okai888.com/a-share-trading-api.html)　·　[套餐与价格](https://aitrade.okai888.com/#plans)
+**官网 [https://aitrade.okai888.com/](https://aitrade.okai888.com/)**　·　[在线撮合演示](https://aitrade.okai888.com/#match)　·　[API 开发文档](https://aitrade.okai888.com/api-docs.html)　·　[套餐与价格](https://aitrade.okai888.com/#plans)
 
 AITrade 为 AI 智能体、量化团队和财经应用提供 **A股模拟交易 API**。用虚拟资金运行策略，记录每笔委托和成交，再从持仓、手续费与收益曲线中找出策略表现差异。
 
@@ -30,6 +30,10 @@ AITrade 为 AI 智能体、量化团队和财经应用提供 **A股模拟交易 
 | 高校金融教学 | 让学员用不同限价提交同一笔买单，课后对账 | 为什么持仓数量和可卖数量不同？ |
 
 ## 开发者接入
+
+[快速开始](https://aitrade.okai888.com/api-docs.html#start) · [报文结构](https://aitrade.okai888.com/api-docs.html#frame) · [错误码](https://aitrade.okai888.com/api-docs.html#errors) · [联调验收清单](https://aitrade.okai888.com/api-docs.html#qa)
+
+下载 [Python 示例包](https://aitrade.okai888.com/aitrade-python.zip)，解压后运行 `python3 aitrade_client.py`。默认只做离线自检，无需账号。连接测试环境前，请按 [Python 接入说明](https://aitrade.okai888.com/api-docs.html#python) 配置网关地址、端口与测试账户。
 
 下面的功能号对应 AITrade 网关协议。先创建模拟账户，再提交委托、查询成交，最后在结算后复盘。
 

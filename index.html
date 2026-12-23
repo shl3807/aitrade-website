@@ -24,7 +24,7 @@ nav .row{gap:clamp(15px,2vw,32px)}.brand small{font-size:13px;letter-spacing:0;c
 @media(max-width:980px){.brand small{display:none}nav .row{gap:13px}}@media(max-width:800px){.brand small{display:block}nav .row{gap:22px}.code pre{font-size:13px;min-height:185px}.code,.book{padding:24px}#match{padding-bottom:50px}}@media(max-width:380px){.brand small{display:none}}
 </style></head>
 <body id="top"><header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="logo" x2=".7" y2="1"><stop stop-color="#16b9ff"/><stop offset="1" stop-color="#0748ec"/></linearGradient></defs><g fill="url(#logo)" transform="skewX(-15)"><rect x="6" y="18" width="7" height="15" rx="3.5"/><rect x="16" y="10" width="7" height="23" rx="3.5"/><rect x="26" y="2" width="7" height="31" rx="3.5"/></g></svg>AITrade <small>模拟交易云</small></a>
-<div class="row"><a href="#features">产品能力</a><a href="#match">撮合演示</a><a href="#scenes">应用场景</a><a href="#api">开发接入</a><a href="#plans">套餐与价格</a><a href="#faq">常见问题</a></div><button class="btn ask">联系我们</button><button class="menu" aria-label="导航菜单" aria-expanded="false">☰</button></nav></header>
+<div class="row"><a href="#features">产品能力</a><a href="#match">撮合演示</a><a href="#scenes">应用场景</a><a href="https://aitrade.okai888.com/api-docs.html">API 文档</a><a href="#plans">套餐与价格</a><a href="#faq">常见问题</a></div><button class="btn ask">联系我们</button><button class="menu" aria-label="导航菜单" aria-expanded="false">☰</button></nav></header>
 <main><section class="hero"><h1>让 AI 策略<span>先跑模拟盘</span></h1>
 <p class="lead">接入 A股模拟交易API，用虚拟资金验证 AI 策略，逐笔复盘成交结果。</p>
 <div class="actions"><button class="btn ask">咨询接入</button><a class="link" href="#features">了解产品</a></div>
@@ -57,7 +57,7 @@ nav .row{gap:clamp(15px,2vw,32px)}.brand small{font-size:13px;letter-spacing:0;c
 </div></div><div class="demo" aria-live="polite"></div></section>
 <section id="api" class="block"><div class="wrap"><p class="eyebrow">开发接入</p><h2>A股模拟交易API 怎么接入？</h2>
 <p class="desc">以沪市限价买单为例，了解怎样创建模拟账户、提交委托、查询成交和复盘收益。</p>
-<a class="link" style="display:inline-block;margin-bottom:24px" href="a-share-trading-api.html">查看模拟炒股接口接入指南</a>
+<a class="link" style="display:inline-block;margin-bottom:24px" href="a-share-trading-api.html">入门指南</a>　<a class="link" href="https://aitrade.okai888.com/api-docs.html">完整 API 文档</a>
 <div class="split"><div id="steps">
 <details open><summary>01　创建模拟账户</summary><p>为策略分配独立账户编号，设定初始资金。示例创建一个 100 万元的模拟账户，后续通过账户编号查询资金和持仓。</p></details>
 <details><summary>02　提交限价委托</summary><p>传入市场、代码、方向、价格和股数。受理成功后保存返回的委托编号（entrust_no），用它关联后续成交。受理时还不能记为已买入。</p></details>
