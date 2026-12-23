@@ -23,7 +23,7 @@ nav .row{gap:clamp(15px,2vw,32px)}.brand small{font-size:13px;letter-spacing:0;c
 @media(max-width:980px){.brand small{display:none}nav .row{gap:13px}}@media(max-width:800px){.brand small{display:block}nav .row{gap:22px}.code pre{font-size:13px;min-height:185px}.code,.book{padding:24px}#match{padding-bottom:50px}}@media(max-width:380px){.brand small{display:none}}
 </style></head>
 <body id="top"><header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="logo" x2=".7" y2="1"><stop stop-color="#16b9ff"/><stop offset="1" stop-color="#0748ec"/></linearGradient></defs><g fill="url(#logo)" transform="skewX(-15)"><rect x="6" y="18" width="7" height="15" rx="3.5"/><rect x="16" y="10" width="7" height="23" rx="3.5"/><rect x="26" y="2" width="7" height="31" rx="3.5"/></g></svg>AITrade <small>模拟交易云</small></a>
-<div class="row"><a href="#features">产品能力</a><a href="#match">撮合演示</a><a href="#scenes">应用场景</a><a href="#api">开发接入</a><a href="#plans">套餐与价格</a><a href="#faq">常见问题</a></div><button class="btn ask">接入说明</button><button class="menu" aria-label="导航菜单" aria-expanded="false">☰</button></nav></header>
+<div class="row"><a href="#features">产品能力</a><a href="#match">撮合演示</a><a href="#scenes">应用场景</a><a href="#api">开发接入</a><a href="#plans">套餐与价格</a><a href="#faq">常见问题</a></div><button class="btn ask">联系我们</button><button class="menu" aria-label="导航菜单" aria-expanded="false">☰</button></nav></header>
 <main><section class="hero"><h1>让 AI 策略<span>先跑模拟盘</span></h1>
 <p class="lead">接入 A 股模拟交易 API，用虚拟资金验证 AI 策略，逐笔复盘成交结果。</p>
 <div class="actions"><button class="btn ask">咨询接入</button><a class="link" href="#features">了解产品</a></div>
@@ -86,15 +86,15 @@ nav .row{gap:clamp(15px,2vw,32px)}.brand small{font-size:13px;letter-spacing:0;c
 <details><summary>如何核对费用和收益？</summary><p>查看每笔成交记录中的佣金、过户费和印花税。当前模拟模型在买卖两侧计算佣金，仅对沪市交易计算过户费，卖出时计算印花税。费率以所接入环境的配置为准。</p></details>
 <details><summary>模拟盘适合做历史回测吗？</summary><p>这里展示的是随当日行情运行的模拟盘，适合连续观察策略下单和成交。历史成交查询用于回顾已经发生的模拟交易，不提供指定过去日期重跑策略的功能。</p></details>
 <details><summary>接入前需要准备什么？</summary><p>请说明应用场景、预计活跃账户数、峰值请求量和部署环境。若已有行情源，也请说明接口形式及授权范围，便于评估撮合方案。</p></details></div></section>
-<section class="contact block gray"><div class="wrap"><h2>准备接入模拟交易？</h2><p class="desc">先了解账户、交易和结算流程，再按用量选择套餐。</p><a href="#api" class="btn">查看接入示例</a></div></section></main>
+<section class="contact block gray"><div class="wrap"><h2>聊聊你的模拟交易需求。</h2><p class="desc">业务咨询与技术对接 · 手机 / 微信同号</p><a class="number" href="tel:13122660051">13122660051</a><button class="btn copy">复制微信号</button></div></section></main>
 <footer class="wrap"><div>© 2026 AITrade</div><span>仅供模拟交易与教学研究使用，不提供投资建议。</span><a href="#top">回到顶部 ↑</a></footer>
-<dialog aria-labelledby="title"><button class="close" aria-label="关闭">×</button><h3 id="title">接入说明</h3><p class="desc">请准备预计活跃账户数、每月请求量和行情授权范围。此演示版未配置商务联系方式。</p><button class="btn" id="guide">查看常见问题</button></dialog>
+<dialog aria-labelledby="title"><button class="close" aria-label="关闭">×</button><h3 id="title">联系我们</h3><p class="desc">手机与微信同号，可拨打电话或复制加微信</p><a class="number" href="tel:13122660051">13122660051</a><button class="btn copy">复制微信号</button></dialog>
 <script>
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 function menu(open){$('nav').classList.toggle('open',open);$('.menu').setAttribute('aria-expanded',open);$('.menu').textContent=open?'×':'☰'}
 $('nav').onclick=e=>menu(e.target.matches('.menu')&&!$('nav').classList.contains('open'));
 all('.ask').forEach(b=>b.onclick=()=>{$('#title').textContent=b.textContent;$('dialog').showModal()});
-$('#guide').onclick=()=>{$('dialog').close();location.hash='faq'};
+all('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText('13122660051');b.textContent='已复制微信号 ✓'}catch{let r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='请长按号码复制'}setTimeout(()=>b.textContent='复制微信号',2600)});
 $('.close').onclick=()=>$('dialog').close();
 const cases=[['策略对比','初始资金','每组 1,000,000 元','策略 A · 收盘资产','1,086,420 元','策略 B · 收盘资产','988,300 元','结算周期','90 天'],['社区模拟组合','组合名称','沪深观察组','持仓市值','72,800 元','可用资金','29,000 元','组织排名','12 / 86'],['课堂委托记录','委托方式','限价买入','委托数量','1,000 股','已成交','600 股','剩余可撤','400 股']];
 let panels=all('#scenes details');function show(i){let [title,...data]=cases[i];$('#scenes .demo').innerHTML='<small>场景示例　/　模拟数据</small><h3>'+title+'</h3>'+data.map((v,j)=>j%2?'':'<div class="row"><span>'+v+'</span>'+data[j+1]+'</div>').join('')}
